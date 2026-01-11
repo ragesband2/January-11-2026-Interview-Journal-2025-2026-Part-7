@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<title>Interview Journal 2025–2026</title>
+
+<style>
+body {
+    background: #0b0b0b;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ff0055;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #111;
+}
+
+th, td {
+    border: 1px solid #333;
+    padding: 15px;
+    vertical-align: top;
+}
+
+th {
+    background: #1a1a1a;
+    text-transform: uppercase;
+}
+
+td.clickable {
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+td.clickable:hover {
+    background: #1f1f1f;
+}
+
+/* IMAGE EFFECT */
+.image-box {
+    width: 100%;
+    max-width: 300px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.image-box img {
+    width: 100%;
+    border-radius: 10px;
+    animation: hueGlow 2s ease-in-out infinite alternate;
+    box-shadow: 0 0 20px rgba(255,0,100,0.6);
+}
+
+@keyframes hueGlow {
+    0% {
+        filter: hue-rotate(0deg) saturate(1.2);
+        box-shadow: 0 0 20px #ff0055;
+    }
+    100% {
+        filter: hue-rotate(180deg) saturate(2);
+        box-shadow: 0 0 30px #00ffff;
+    }
+}
+
+.note {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-top: 10px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Interview Journal 2025–2026</h1>
+
+<table>
+<thead>
+<tr>
+<th>Tanong</th>
+<th>Sagot (Click para magsalita)</th>
+<th>Larawan</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Kapag lahat ng tao galit sayo, ano gagawin mo?</td>
+
+<td class="clickable" onclick="speakText(this.innerText)">
+lahat ng tao galit sayo ano gagawin mo
+
+Gusto ko mambabae habambuhay wala nakong magagawa desisyon ko yun respetuhin mo yun. kasi putangina kung kakausapin kita mas gusto ko mambabae dahil yun ang gusto ko dun ako sasaya wala kang magagawa kung ayaw mo sundin yung desisyon ko bahala ka sa buhay mo. sinubukan ko na 1 is to 1 dati wala akong napala kayo maghabol kaya bahala ka sa buhay mo.
+</td>
+
+<td>
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Interview Image">
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+
+<div class="note">
+Click ang text para magsalita ang AI Voice (Lalaki / Babae – Tagalog)
+</div>
+
+<script>
+function speakText(text) {
+    if (!('speechSynthesis' in window)) {
+        alert("Hindi supported ang AI voice sa browser mo.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "tl-PH";
+    utterance.rate = 0.95;
+    utterance.pitch = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    // Try Tagalog voices first
+    let tagalogVoices = voices.filter(v => v.lang === "tl-PH");
+
+    // Fallback to English male/female
+    if (tagalogVoices.length === 0) {
+        tagalogVoices = voices.filter(v => v.lang.startsWith("en"));
+    }
+
+    // Alternate male/female randomly
+    if (tagalogVoices.length > 0) {
+        utterance.voice = tagalogVoices[Math.floor(Math.random() * tagalogVoices.length)];
+    }
+
+    window.speechSynthesis.speak(utterance);
+}
+
+// Needed for Chrome voice loading
+window.speechSynthesis.onvoiceschanged = () => {};
+</script>
+
+</body>
+</html>
